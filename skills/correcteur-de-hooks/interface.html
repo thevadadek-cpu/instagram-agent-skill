@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correcteur de hooks</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16141A;--ink2:#4A4650;--gray:#8A858F;--coral:#FE4D4C;--coral2:#E03837;--yellow:#FFD54A;--cream:#FFF5F3;--rose:#FFE4E1;--white:#FFFFFF;--dash:#CFC6C2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);background-image:radial-gradient(#EADFDB 1.2px,transparent 1.2px);background-size:22px 22px;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:28px 16px 64px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.logo{font-family:'Archivo','Arial Black',sans-serif;font-weight:900;font-size:15px;letter-spacing:-.03em;text-transform:uppercase;display:flex;align-items:baseline;gap:7px}
+.logo i{font-family:'Caveat',cursive;font-style:normal;font-size:26px;color:var(--coral);text-transform:none;letter-spacing:0}
+.by{font-size:13px;color:var(--gray)}
+.card{background:var(--white);border:2px solid var(--ink);border-radius:26px;box-shadow:5px 5px 0 var(--ink);padding:24px}
+.pill{display:inline-block;font-family:'Archivo','Arial Black',sans-serif;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:100px;padding:5px 12px;border:2px solid var(--ink)}
+.pill.y{background:var(--yellow)}.pill.k{background:var(--ink);color:#fff}.pill.w{background:#fff;border:1.5px dashed var(--dash);color:var(--ink2)}
+h1{font-family:'Archivo','Arial Black',sans-serif;font-weight:900;letter-spacing:-.045em;line-height:1.02;font-size:clamp(28px,5.4vw,42px);margin:14px 0 10px}
+h2{font-family:'Archivo','Arial Black',sans-serif;font-weight:900;letter-spacing:-.04em;font-size:22px;margin:34px 0 14px}
+.surl{background-image:linear-gradient(transparent 46%,var(--yellow) 46%,var(--yellow) 84%,transparent 84%);padding:0 .06em}
+.orig{font-size:18px;color:var(--ink2);border-left:4px solid var(--dash);padding:4px 0 4px 14px;margin-top:6px}
+.score{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}
+.gauge{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);position:relative}
+.gauge .in{width:112px;height:112px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;text-align:center}
+.gauge b{font-family:'Archivo','Arial Black',sans-serif;font-weight:900;font-size:40px;letter-spacing:-.05em;line-height:1}
+.gauge small{display:block;font-size:12px;color:var(--gray)}
+.crit{display:flex;flex-direction:column;gap:9px}
+.crit .row{display:grid;grid-template-columns:170px 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.bar{height:12px;border-radius:100px;background:var(--rose);border:1.5px solid var(--ink);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--coral)}
+.crit .n{font-family:'Archivo','Arial Black',sans-serif;font-weight:700;font-size:13px;text-align:right}
+.pb{display:flex;flex-direction:column;gap:10px}
+.pb div{background:#fff;border:1.5px dashed var(--dash);border-radius:18px;padding:14px 16px;display:flex;gap:12px}
+.num{flex:0 0 30px;height:30px;border-radius:100px;background:var(--coral);color:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-family:'Archivo','Arial Black',sans-serif;font-weight:900;font-size:13px}
+.vs{display:flex;flex-direction:column;gap:16px}
+.v{background:#fff;border:1.5px dashed var(--dash);border-radius:26px;padding:20px;transition:transform .12s,box-shadow .12s,border .12s}
+.v:hover{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px)}
+.v.best{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.v .head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.v .hook{font-family:'Archivo','Arial Black',sans-serif;font-weight:900;font-size:21px;letter-spacing:-.03em;line-height:1.2}
+.v .ecran{margin-top:12px;display:inline-block;background:var(--ink);color:#fff;font-family:'Archivo','Arial Black',sans-serif;font-weight:900;font-size:13px;letter-spacing:.02em;text-transform:uppercase;padding:7px 12px;border-radius:10px}
+.v .gab{margin-top:12px;font-size:14px;color:var(--ink2)}
+.v .gab em{font-style:normal;color:var(--gray)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--coral);color:#fff;border:2px solid var(--ink);border-radius:100px;box-shadow:3px 3px 0 var(--ink);padding:9px 18px;font-family:'Archivo','Arial Black',sans-serif;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.v .act{margin-top:14px}
+.reco{margin-top:26px;background:var(--yellow);border:2px solid var(--ink);border-radius:18px;padding:16px 18px;font-family:'Archivo','Arial Black',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.01em}
+.new{margin-top:34px}
+textarea{width:100%;min-height:88px;border:2px solid var(--ink);border-radius:18px;padding:14px;font:inherit;font-size:16px;background:#fff;resize:vertical}
+.new .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.msg{font-size:14px;color:var(--ink2)}
+.empty{text-align:center;padding:30px 10px}
+@media(max-width:640px){.score{grid-template-columns:1fr;justify-items:center}.crit{width:100%}.crit .row{grid-template-columns:120px 1fr 40px;font-size:13px}.v .hook{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">Correcteur de <i>hooks</i></div>
+    <div class="by">Par Thévada Dek</div>
+  </div>
+  <div id="app"></div>
+  <div class="card new">
+    <span class="pill y">Corriger un autre hook</span>
+    <h2 style="margin-top:12px">Colle ton hook ici</h2>
+    <textarea id="input" placeholder="Ex. : Aujourd'hui je vais te parler de mes 3 astuces pour avoir une belle peau"></textarea>
+    <div class="row"><button class="btn" id="go">Corriger mon hook →</button><span class="msg" id="msg"></span></div>
+  </div>
+</div>
+<script>
+/* Claude remplace l'objet DATA ci-dessous par la correction. Format :
+{"profil":"…","original":"…","note":54,"criteres":[{"nom":"Clair en 3 secondes","note":12},…5],
+ "problemes":["…","…"],
+ "versions":[{"code":"S09","structure":"Erreur ou interdit","hook":"…","ecran":"…","gabarit":"…","perf":3.3},…5],
+ "garder":2,"tester":4,"reco":"…"} */
+const DATA = null;
+const BANQUE = [{"code": "S09", "nom": "Erreur ou interdit", "perf": 2.6, "gabarits": ["LE [piège] EST [lieu caché] ! ARRÊTE D'ATTENDRE [le bon moment] !", "Si [ton outil] fait partie de ta routine, ne [tâche manuelle] plus jamais à la main. Avant chaque [moment clé], tu perds [durée].", "Faire [erreur 1] à [profil 1] ou [erreur 2] à [profil 2], ça [sabote] automatiquement [ton résultat]."]}, {"code": "S06", "nom": "Confession ou aveu", "perf": 2.1, "gabarits": ["Chaque [pro de ta niche] fait la blague de [une envie radicale], et là, je comprends. VRAIMENT.", "Je suis actuellement [un lieu de rêve], pourtant dans ma tête, c'est [une galère].", "Je me réveille pour [une routine]. Le grand moment de ma journée, c'est [cette routine]."]}, {"code": "S11", "nom": "Chiffre ou fait choc", "perf": 2.1, "gabarits": ["[Un prestataire de ton métier] facture [un prix] ou plus pour [un livrable court].", "La rentabilité de [ton activité], c'est [1] euro gagné pour [3] euros perdus.", "Tu savais que [une grande marque] vient de signaler que [une fraction] des [objets de ta niche] sont carrément [adjectif fort] ?"]}, {"code": "S16", "nom": "Nouveauté ou actu", "perf": 2.0, "gabarits": ["[Nom de l'outil] peut maintenant [nouvelle capacité] pour [ton usage].", "Découvre [nom de l'outil], [superlatif] [type d'outil] qui va complètement changer [ta façon de faire].", "[Ton outil] a renommé [ancienne offre] en [nouveau nom] et supprimé [une limite] pour [un type de compte]."]}, {"code": "S19", "nom": "Promesse de méthode", "perf": 2.0, "gabarits": ["Cette méthode marche à chaque fois, peu importe [ton métier]. Tu dois repartir de zéro ? Voici exactement ce que je ferais.", "Comment passer de 0 à [un chiffre vrai] abonnés avec [ton outil] sans [une galère de ta niche].", "[Ta plateforme] vient de changer et tout ce que tu y publies a maintenant [un défaut]. Je te montre comment le corriger en [trente] secondes."]}, {"code": "S01", "nom": "Contre-pied", "perf": 2.0, "gabarits": ["[Outil tendance] ne peut pas [promesse qu'on lui prête]. Il peut en revanche [tâche réelle] pour toi.", "[Année] n'est pas l'année où j'ai atteint [objectif chiffré], mais celle où j'ai compris [bénéfice de fond].", "Si on t'a imposé [outil imposé] au travail et que les résultats déçoivent, ce n'est pas toi le problème."]}, {"code": "S20", "nom": "POV ou mise en situation", "perf": 2.0, "gabarits": ["Quand [un son, une série ou une réplique] résume un peu trop bien ta [situation du moment]…", "[Une sensation physique précise] avant de [lancer ton action]. Tu la connais.", "Si il y a [petit détail qui cloche] dans [un lieu de ta niche], je le vois direct."]}, {"code": "S17", "nom": "Anecdote ou scène vécue", "perf": 1.9, "gabarits": ["Être bloquée à [un lieu connu], ça m'a clairement permis de tester [mon idée]. Et comme tu peux le voir, je suis seule à [un lieu précis].", "Il est [heure]. Je suis [une situation choquante avec un chiffre].", "[Cliente] dit : je suis intéressée par [offre A] et [offre B]. La vente était faite."]}, {"code": "S10", "nom": "Ciblage précis", "perf": 1.9, "gabarits": ["[Ton offre] pour [ta cible] qui veut [un résultat concret] sans [une contrainte qu'elle redoute].", "C'est là qu'il faut aller à [un lieu connu] si tu es [ta cible].", "Si tu utilises [ton outil] dans ton activité, tu dois absolument tester [cette fonctionnalité]. Elle règle [un gros problème de ton métier]."]}, {"code": "S15", "nom": "Comparaison ou avant/après", "perf": 1.9, "gabarits": ["L'an dernier, [un prix] pour [un livrable]. Cette année, un résultat presque pareil avec [ton outil] en moins de [durée].", "[Le point de départ] vs [le résultat final] : tu vois la différence sans un mot !", "Ouais, si on m'avait dit ça il y a [durée], je ne t'aurais jamais cru."]}, {"code": "S14", "nom": "Secret ou méconnu", "perf": 1.8, "gabarits": ["Les plus belles [prestations] ne sont pas [catégorie courante].", "Il y a [chiffre] [ta catégorie] très peu connu(e)s des [ta cible].", "Il y a une partie de [un lieu connu] qui est encore [qualité rare] et préservée de [problème courant]."]}, {"code": "S08", "nom": "Résultat chiffré personnel", "perf": 1.7, "gabarits": ["Une des raisons pour lesquelles [mon compte] a grandi de [100 000] en un an, c'est que je surveillais [un indicateur précis]...", "Que se passe-t-il quand tu demandes à [une IA] de rendre [ton texte] plus humain ? J'ai testé. Et le risque de détection est tombé à [0] %.", "[Outil] m'a fait passer de [0] à [chiffre] abonnés, et voilà comment tu peux faire pareil."]}, {"code": "S18", "nom": "Opinion tranchée ou règle d'expert", "perf": 1.7, "gabarits": ["La preuve que [un levier simple] peut tout changer.", "Ce [produit à petit prix], il est supérieur en tout point à la majorité des [produits similaires], même chez [une marque haut de gamme].", "Si je devais garder que [un nombre] [éléments] pendant [une durée], ce seraient ceux-là."]}, {"code": "S05", "nom": "Liste chiffrée", "perf": 1.6, "gabarits": ["Voici les [5] outils les plus puissants pour [ton métier]. Numéro un : [un outil connu de ta niche].", "Il y a [3] [lieux ou adresses] qui n'ont rien à voir avec ce que tu connais déjà.", "Tu as besoin de [trois] [habitudes]. D'abord [une habitude physique], qui [bénéfice concret pour toi]."]}, {"code": "S12", "nom": "Démontage d'une promesse", "perf": 1.6, "gabarits": ["Il existe des [produits] pour [masquer] [un problème] sans que personne ne [s'en rende compte].", "Acheter [un produit bon marché], c'est l'illusion de [faire des économies].", "Il suffit pas de [faire une action] pour [obtenir un résultat]."]}, {"code": "S04", "nom": "Les choses que tu ne savais pas pouvoir faire avec [outil]", "perf": 1.6, "gabarits": ["Si tu tapes [une commande ou un mot-clé] dans [ton outil], il va [amélioration concrète] et rendre [ton résultat] digne d'un [professionnel de ta niche].", "Les choses que tu ne savais pas que tu pouvais faire avec [ton outil] vont te surprendre.", "Les choses que tu ne savais pas que tu pouvais faire avec [ton outil] [sa version pro ou spécialisée]."]}, {"code": "S13", "nom": "Question directe", "perf": 1.6, "gabarits": ["Tes [contenus] stagnent à [un chiffre] [unité] ? Vérifie [ce réglage].", "Tu sais ce qui est le plus [qualificatif] avec [un problème] ?", "Pourquoi [outil] est si nul pour [tâche] ? Malgré tout ce que tu lui donnes, il ne retient que [l'essentiel]."]}, {"code": "S02", "nom": "Tout le monde en parle, personne ne te dit", "perf": 1.5, "gabarits": ["Ce qui marche à chaque fois, peu importe ton métier. Tout le monde te dit [N], mais personne ne t'explique [pourquoi].", "Le plus gros problème avec [ton outil] pour [faire X], c'est que même avec [une bonne référence], ça ressort toujours [un résultat générique].", "[Faire X], tout le monde en parle, mais personne ne te dit réellement combien ça coûte."]}, {"code": "S03", "nom": "Est-ce que tu savais que…", "perf": 1.5, "gabarits": ["Est-ce que tu savais que tu peux installer [tout un espace de travail] dans [ton outil] ?", "[Figure connue] [lien émotionnel commun avec ton public]. Mais savais-tu qu'elle [révélation inattendue] ?", "Je sais pas si tu es au courant, mais si tu tapes [mot-clé] dans [ta barre de recherche], tu retrouves [ce que tu cherches]."]}, {"code": "S07", "nom": "J'ai testé, voilà ce qui s'est passé", "perf": 1.4, "gabarits": ["Que se passe-t-il quand tu demandes à [ton outil] de [une action forte] ? J'ai testé, et ça a effacé [un chiffre] de [traces].", "J'ai filmé [mon contenu] depuis [un outil du quotidien].", "J'ai arrêté de [faire une tâche longue] de zéro."]}];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function couleur(n){ return n>=75 ? "#3BB273" : n>=50 ? "#FFD54A" : "#FE4D4C"; }
+function render(d){
+  if(!d || !d.versions){ $("#app").innerHTML = `<div class="card empty"><h1>Ton hook, <span class="surl">noté</span> et réécrit.</h1><p class="msg">Colle un hook en bas de la page.</p></div>`; return; }
+  const deg = Math.round((d.note||0)*3.6);
+  $("#app").innerHTML = `
+  <div class="card">
+    <span class="pill k">Ton hook</span>
+    <h1>Note : <span class="surl">${esc(d.note)}/100</span></h1>
+    <p class="orig">« ${esc(d.original)} »</p>
+    ${d.profil?`<p class="msg" style="margin-top:8px">${esc(d.profil)}</p>`:""}
+    <div class="score" style="margin-top:22px">
+      <div class="gauge" style="background:conic-gradient(${couleur(d.note)} ${deg}deg,#FFE4E1 0)"><div class="in"><div><b>${esc(d.note)}</b><small>sur 100</small></div></div></div>
+      <div class="crit">${(d.criteres||[]).map(c=>`<div class="row"><span>${esc(c.nom)}</span><div class="bar"><span style="width:${Math.max(0,Math.min(100,c.note*5))}%"></span></div><span class="n">${esc(c.note)}/20</span></div>`).join("")}</div>
+    </div>
+  </div>
+  <h2>Ce qui coince</h2>
+  <div class="pb">${(d.problemes||[]).map((p,i)=>`<div><span class="num">${i+1}</span><span>${esc(p)}</span></div>`).join("")}</div>
+  <h2>5 versions qui suivent des structures <span class="surl">qui marchent</span></h2>
+  <div class="vs">${(d.versions||[]).map((v,i)=>`
+    <div class="v ${i+1===d.garder?"best":""}">
+      <div class="head"><span class="pill ${i+1===d.garder?"y":"w"}">${i+1===d.garder?"★ À garder":i+1===d.tester?"À tester contre":"Version "+(i+1)}</span><span class="pill w">${esc(v.code)} · ${esc(v.structure)}</span>${v.perf?`<span class="pill w">${esc(v.perf)} × la médiane</span>`:""}</div>
+      <div class="hook">« ${esc(v.hook)} »</div>
+      ${v.ecran?`<div class="ecran">${esc(v.ecran)}</div>`:""}
+      ${v.gabarit?`<p class="gab"><em>Gabarit :</em> ${esc(v.gabarit)}</p>`:""}
+      <div class="act"><button class="btn ghost" data-copy="${esc(v.hook)}">Copier</button></div>
+    </div>`).join("")}</div>
+  ${d.reco?`<div class="reco">${esc(d.reco)}</div>`:""}`;
+  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copié ✓";}catch(e){b.textContent="Sélectionne le texte";}setTimeout(()=>b.textContent="Copier",1500);});
+}
+async function corriger(){
+  const h = $("#input").value.trim(); if(!h) return;
+  if(!(window.claude && window.claude.complete)){ $("#msg").textContent = "Écris ton hook dans la conversation avec Claude : il mettra cette page à jour."; return; }
+  $("#msg").textContent = "Claude corrige ton hook…"; $("#go").disabled = true;
+  const profil = (DATA && DATA.profil) || "";
+  const prompt = `Tu es un correcteur de hooks Instagram. Profil de la personne : ${profil || "inconnu (déduis-le du hook)"}.
+Hook à corriger : « ${h} »
+Note-le sur 100 avec 5 critères sur 20 (Clair en 3 secondes, Parle de la personne qui regarde, Donne une raison de rester, Précis, Tenu par la vidéo), donne les 2 problèmes principaux, puis 5 réécritures (12 à 20 mots, même tutoiement ou vouvoiement que le hook, aucun chiffre inventé : mets des [crochets] à la place) qui suivent chacune une structure de cette liste, dont au moins une des trois premières :
+${BANQUE.map(s=>`${s.code} ${s.nom} (${s.perf} ×) : ${s.gabarits.join(" / ")}`).join("\n")}
+Pas de tiret cadratin. Réponds UNIQUEMENT en JSON : {"original":"…","note":0,"criteres":[{"nom":"…","note":0}],"problemes":["…","…"],"versions":[{"code":"S..","structure":"…","hook":"…","ecran":"3 à 6 mots en capitales","gabarit":"le gabarit utilisé","perf":0}],"garder":1,"tester":2,"reco":"une phrase"}`;
+  try{
+    const txt = await window.claude.complete(prompt);
+    const d = JSON.parse(txt.match(/\{[\s\S]*\}/)[0]); d.profil = profil;
+    render(d); window.scrollTo({top:0,behavior:"smooth"}); $("#msg").textContent = "";
+  }catch(e){ $("#msg").textContent = "Ça n'a pas marché : colle ton hook dans la conversation avec Claude."; }
+  $("#go").disabled = false;
+}
+$("#go").onclick = corriger;
+render(DATA);
+</script>
+</body>
+</html>

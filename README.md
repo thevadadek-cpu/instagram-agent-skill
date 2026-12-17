@@ -1,6 +1,6 @@
 # Les skills Instagram pour Claude
 
-Treize skills Claude pour faire tourner un compte Instagram. Gratuits, sous
+Quatorze skills Claude pour faire tourner un compte Instagram. Gratuits, sous
 licence MIT, sans inscription, sans clé d'API, rien à connecter.
 
 Version française adaptée et maintenue par **Thévada Dek**, d'après le projet
@@ -58,7 +58,7 @@ trois de tes propres Reels en disant « écris mon voice.md à partir de ces
 vidéos ». Tous les skills lisent ce fichier. Il compte encore plus ici
 qu'ailleurs, parce que tu dois dire les mots à voix haute.
 
-## Les treize skills
+## Les quatorze skills
 
 | commande | ce qu'elle fait |
 | --- | --- |
@@ -75,6 +75,7 @@ qu'ailleurs, parce que tu dois dire les mots à voix haute.
 | `/ig-dm` | L'envoi après un mot-clé, le premier message, la proposition de collaboration et les deux relances. Deux. |
 | `/ig-repurpose` | Une vidéo, un podcast ou une newsletter devient une semaine de Reels et de carrousels qui tiennent chacun seuls. |
 | `/ig-audit` | Le bilan de ce que tu as déjà publié. Classe selon le dépassement de la médiane et les partages par personne touchée, pas les vues. |
+| `/correcteur-de-hooks` | Note un hook sur 100, dit ce qui coince et le réécrit en 5 versions à partir d'une banque de près de 1 200 gabarits classés par performance. Affiche le résultat dans une page. [Détails](skills/correcteur-de-hooks/README.md). |
 
 ## Les cinq outils qui tournent vraiment
 
@@ -324,3 +325,7 @@ Même idée pour LinkedIn, du même auteur :
 MIT, voir le fichier [LICENSE](LICENSE) (Copyright (c) 2026 Jake Schincariol).
 Tu peux le reprendre, le modifier et le diffuser, à condition de garder ce
 fichier de licence et la mention de copyright.
+
+Le dossier `skills/correcteur-de-hooks/` ne vient pas du projet de Jake
+Schincariol : c'est un skill de Thévada Dek, adapté avec l'accord de Louise
+Mourey.

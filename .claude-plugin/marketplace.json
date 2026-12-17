@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "instagram-agent",
-      "description": "Treize skills Claude pour faire tourner un compte Instagram : hooks notés, veille, légendes vérifiées et humaniseur.",
+      "description": "Quatorze skills Claude pour faire tourner un compte Instagram : hooks notés, veille, légendes vérifiées et humaniseur.",
       "source": "./",
       "category": "productivity",
       "homepage": "https://github.com/thevadadek-cpu/instagram-agent-skill"
