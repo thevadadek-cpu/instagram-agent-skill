@@ -1,10 +1,9 @@
 # Les skills Instagram pour Claude
 
-Quatorze skills Claude pour faire tourner un compte Instagram. Gratuits, sous
-licence MIT, sans inscription, sans clé d'API, rien à connecter.
+Quatorze skills Claude pour faire tourner un compte Instagram. Sans inscription, sans clé d'API, rien à connecter.
 
-Version française adaptée et maintenue par **Thévada Dek**, d'après le projet
-original de **Jake Schincariol** ([dépôt d'origine](https://github.com/Jakeschincariol/instagram-agent-skill)).
+Les 13 skills `ig-*` sont une version française adaptée et maintenue par
+**Thévada Dek**, d'après le projet original (licence MIT) de **Jake Schincariol** ([dépôt d'origine](https://github.com/Jakeschincariol/instagram-agent-skill)).
 
 Un skill écrit tes Reels à partir de 26 formules de hooks et note le hook avant
 que tu gâches une prise. Un autre va chercher les Reels qui marchent vraiment
